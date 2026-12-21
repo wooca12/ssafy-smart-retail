@@ -1,0 +1,2 @@
+paho-mqtt>=1.6,<3      # Jetson Nano(Python 3.6)는 1.6.1, 새 파이썬은 2.x 도 동작
+# 실장비(Jetson)에서만: scservo_sdk (Waveshare 서보 라이브러리, 노트북에서 쓰던 것)
