@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "alias": "B3-1_0번_v2",
+  "saved_at": "2018-01-28T19:16:58+00:00",
+  "position_source": "commanded_target",
+  "servos": {
+    "1": {
+      "motor": "좌우 회전",
+      "position_ticks": 913,
+      "angle_deg": 85.0
+    },
+    "2": {
+      "motor": "팔 (어깨)",
+      "position_ticks": 87,
+      "angle_deg": -90.0
+    },
+    "3": {
+      "motor": "팔꿈치",
+      "position_ticks": 418,
+      "angle_deg": -20.0
+    },
+    "4": {
+      "motor": "집게",
+      "position_ticks": 559,
+      "angle_deg": 10.0
+    },
+    "5": {
+      "motor": "카메라",
+      "position_ticks": 559,
+      "angle_deg": 10.0
+    }
+  },
+  "settings": {
+    "jog_deg": 1,
+    "level_step_mm": 5,
+    "speed_ticks_per_s": 100,
+    "level_points": []
+  }
+}
