@@ -1,0 +1,111 @@
+rules_version = '2';
+// 하나의 Firestore를 손님 웹·관리자 웹·PC 서버가 같이 쓴다.
+// - 손님: 익명 로그인. 상품 보기, 내 닉네임, 내 주문 만들기·보기, 내 수령 QR 보기만 가능
+// - 관리자: 이메일 로그인 + admins/{uid} 문서가 있어야 함 (server/seed.py --admin-uid 로 등록)
+// - PC 서버(server/*.py): 서비스 계정(firebase-admin)이라 이 규칙을 거치지 않음 → 주문 번호·재고 예약·이벤트 기록은 서버만 함
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isAdmin() {
+      return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+    function okItem(it) {
+      return it.keys().hasOnly(['sku', 'qty', 'price'])
+        && it.sku in ['A', 'B', 'C']
+        && it.qty is int && it.qty >= 1 && it.qty <= 2;      // 상품당 최대 2개 (settings/store 와 맞출 것)
+    }
+    function okItems(items) {
+      return items is list && items.size() >= 1 && items.size() <= 3   // 한 주문 품목 최대 3줄
+        && okItem(items[0])
+        && (items.size() < 2 || okItem(items[1]))
+        && (items.size() < 3 || okItem(items[2]));
+    }
+
+    // 상품: 누구나 읽기, 관리자만 쓰기 (재고 변경은 관리자 웹 트랜잭션 또는 서버)
+    match /products/{sku} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // 매장 설정 (수령 대기 시간·주문 한도·디스펜서 사용 여부)
+    match /settings/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // 손님 닉네임 (PIN 없음, 최대 8글자 = 픽업대 화면 표시와 같음)
+    match /users/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+      allow create, update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['nickname', 'created_at'])
+        && request.resource.data.nickname is string
+        && request.resource.data.nickname.size() >= 1
+        && request.resource.data.nickname.size() <= 8;
+      allow delete: if false;
+    }
+
+    // 주문: 손님은 status=PAID 문서 만들기만. 이후 상태·번호·예약은 서버가 바꿈
+    match /orders/{orderId} {
+      allow read: if signedIn() && (resource.data.uid == request.auth.uid || isAdmin());
+      allow create: if signedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['uid', 'nickname', 'items', 'total', 'status', 'step_no', 'created_at', 'updated_at'])
+        && request.resource.data.status == 'PAID'
+        && request.resource.data.step_no == 0
+        && okItems(request.resource.data.items);
+      allow update, delete: if false;
+
+      // 수령 QR 원문 (RETAIL|ORD-0001|token) — 주문한 본인과 관리자만 읽기, 쓰기는 서버만
+      match /secret/{doc} {
+        allow read: if signedIn() && (
+          get(/databases/$(database)/documents/orders/$(orderId)).data.uid == request.auth.uid || isAdmin());
+        allow write: if false;
+      }
+      // 단위별 배출 결과 (서버가 씀)
+      match /units/{unitId} {
+        allow read: if isAdmin();
+        allow write: if false;
+      }
+    }
+
+    // 재고 변경 기록: 관리자 웹이 재고를 바꿀 때 같이 남김
+    match /stock_logs/{id} {
+      allow read: if isAdmin();
+      allow create: if isAdmin();
+      allow update, delete: if false;
+    }
+
+    // 장치 상태·이벤트·지표·챗봇 기록: 서버가 쓰고 관리자가 읽음
+    match /devices/{id}  { allow read: if isAdmin(); allow write: if false; }
+    match /events/{id}   { allow read: if isAdmin(); allow write: if false; }
+    match /metrics/{id}  { allow read: if isAdmin(); allow write: if false; }
+    match /chats/{id}    { allow read, create: if isAdmin(); allow update, delete: if false; }
+
+    // 오류: 관리자는 '확인' 표시(ack)만 바꿀 수 있음
+    match /errors/{id} {
+      allow read: if isAdmin();
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['ack', 'ack_by', 'ack_ts']);
+      allow create, delete: if false;
+    }
+
+    // 관리자 명령: 관리자가 만들고 서버가 MQTT로 보낸 뒤 status를 SENT → DONE / REJECTED 로 바꿈
+    match /commands/{id} {
+      allow read: if isAdmin();
+      allow create: if isAdmin()
+        && request.resource.data.status == 'PENDING'
+        && request.resource.data.cmd in ['STOP', 'RESUME', 'GOTO', 'ORDER_RESUME'];
+      allow update, delete: if false;
+    }
+
+    // 관리자 목록: 본인 문서가 있는지만 확인 가능, 등록은 seed.py(서비스 계정)로
+    match /admins/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow write: if false;
+    }
+
+    // 주문 번호 카운터 등 서버 전용
+    match /counters/{id} { allow read, write: if false; }
+  }
+}

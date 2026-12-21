@@ -1,0 +1,12 @@
+# 서비스 계정 키 — 절대 깃에 올리지 말 것 (이 파일로 DB 전체를 마음대로 바꿀 수 있음)
+server/serviceAccount*.json
+server/*-firebase-adminsdk-*.json
+*.key.json
+# 기타
+__pycache__/
+.venv/
+node_modules/
+.firebase/
+firebase-debug.log
+firestore-debug.log
+ui-debug.log

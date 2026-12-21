@@ -1,0 +1,2 @@
+firebase-admin>=6.5
+paho-mqtt>=1.6        # order_sim.py --mqtt 를 쓸 때만 필요 (픽업대 파이와 실제 연동)
