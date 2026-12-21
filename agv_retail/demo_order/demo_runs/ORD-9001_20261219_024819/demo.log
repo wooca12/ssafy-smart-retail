@@ -1,0 +1,66 @@
+02:48:19 기록 폴더: /home/pi/agv_retail/demo_order/demo_runs/ORD-9001_20261219_024819
+02:48:19 장치 확인
+02:48:22   ✓ 디스펜서 스테이션(pi-station) online
+02:48:22   ✓ 픽업대(pi-pickup) online
+02:48:22   ✓ AGV(agv-1) online work_state=IDLE zone=5
+02:48:22 주문 ORD-9001 · 닉네임 우비 · 상품 디스펜서 [1, 2, 3] · 방문 순서 [1, 2, 3]
+02:48:22 [0] 주문 접수 → PREPARING 발행
+02:48:22 [1] AGV 바구니 집기
+02:48:22 → AGV GOTO 0 (바구니 보관소)  (step 1, cmd_id 1797648499, 최대 120초 대기)
+02:48:22   ← agv-1 CMD_START cmd_id=1797648499 {'zone': 5}
+02:48:23   ← agv-1 주행 중 (L=0.049 R=0.251)
+02:48:28   ← agv-1 주행 중 (L=0.061 R=0.239)
+02:48:33   ← agv-1 주행 중 (L=0.091 R=0.209)
+02:48:38   ← agv-1 주행 중 (L=0.111 R=0.189)
+02:48:43   ← agv-1 주행 중 (L=0.118 R=0.182)
+02:48:43   ← agv-1 CMD_DONE cmd_id=1797648499 {'zone': 0}
+02:48:43 ✓ AGV GOTO 0 (바구니 보관소) 완료
+02:48:43 → AGV PICK_BASKET  (step 1, cmd_id 1797648500, 최대 60초 대기)
+02:48:43   ← agv-1 CMD_START cmd_id=1797648500 
+02:49:15   ← agv-1 CMD_DONE cmd_id=1797648500 {'servo_err': [1.1, -2.8, 0.4, 4.0, 5.9]}
+02:49:15 ✓ AGV PICK_BASKET 완료
+02:49:15 [2~3] 디스펜서 1
+02:49:15 → AGV GOTO 1 (디스펜서 1)  (step 2, cmd_id 1797648501, 최대 120초 대기)
+02:49:15   ← agv-1 CMD_START cmd_id=1797648501 {'zone': 0}
+02:49:16   ← agv-1 주행 중 (L=0.133 R=0.167)
+02:49:21   ← agv-1 주행 중 (L=0.139 R=0.161)
+02:49:26   ← agv-1 주행 중 (L=0.105 R=0.195)
+02:49:31   ← agv-1 주행 중 (L=0.073 R=0.227)
+02:49:36   ← agv-1 주행 중 (L=0.13 R=0.17)
+02:49:41   ← agv-1 주행 중 (L=0.146 R=0.154)
+02:49:44   ← agv-1 CMD_DONE cmd_id=1797648501 {'zone': 1}
+02:49:44 ✓ AGV GOTO 1 (디스펜서 1) 완료
+02:49:44 → AGV PREPARE_RECEIVE  (step 2, cmd_id 1797648502, 최대 60초 대기)
+02:49:44   ← agv-1 CMD_START cmd_id=1797648502 
+02:49:56   ← agv-1 CMD_DONE cmd_id=1797648502 {'servo_err': [-0.6, 4.2, 5.7, 3.8, -0.8]}
+02:49:56 ✓ AGV PREPARE_RECEIVE 완료
+02:49:56 → 스테이션 SCAN 디스펜서 1 (바코드 검수 + 배출, 최대 60초)
+02:49:58   ← disp-1 SCAN_OK cmd_id=1797648503 {'sku': 'A'}
+02:50:04   ← disp-1 DROP_OK cmd_id=1797648503 {'sku': 'A', 'esp_cmd': 'D2C99A', 'motor_s': 5.2}
+02:50:04 ✓ 디스펜서 1 배출 완료 (상품 A, 모터 5.2초)
+02:50:04 → AGV FINISH_RECEIVE  (step 3, cmd_id 1797648504, 최대 60초 대기)
+02:50:04   ← agv-1 CMD_START cmd_id=1797648504 
+02:50:17   ← agv-1 CMD_DONE cmd_id=1797648504 {'servo_err': [1.1, -3.0, 0.4, 3.8, 6.1]}
+02:50:17 ✓ AGV FINISH_RECEIVE 완료
+02:50:17 [2~3] 디스펜서 2
+02:50:17 → AGV GOTO 2 (디스펜서 2)  (step 2, cmd_id 1797648505, 최대 120초 대기)
+02:50:17   ← agv-1 CMD_START cmd_id=1797648505 {'zone': 1}
+02:50:18   ← agv-1 주행 중 (L=0.155 R=0.145)
+02:50:23   ← agv-1 주행 중 (L=0.166 R=0.134)
+02:50:28   ← agv-1 주행 중 (L=0.111 R=0.189)
+02:50:33   ← agv-1 주행 중 (L=0.093 R=0.207)
+02:50:38   ← agv-1 주행 중 (L=0.109 R=0.191)
+02:50:40   ← agv-1 CMD_DONE cmd_id=1797648505 {'zone': 2}
+02:50:40 ✓ AGV GOTO 2 (디스펜서 2) 완료
+02:50:40 → AGV PREPARE_RECEIVE  (step 2, cmd_id 1797648506, 최대 60초 대기)
+02:50:40   ← agv-1 CMD_START cmd_id=1797648506 
+02:50:52   ← agv-1 CMD_DONE cmd_id=1797648506 {'servo_err': [-0.8, 4.2, 5.7, 3.8, -0.8]}
+02:50:52 ✓ AGV PREPARE_RECEIVE 완료
+02:50:52 → 스테이션 SCAN 디스펜서 2 (바코드 검수 + 배출, 최대 60초)
+02:50:58   ← disp-2 ⚠ 오류 E-DSP-NO_BARCODE 바코드를 읽지 못함 
+02:50:58   E-DSP-NO_BARCODE — 배출 전에 멈춘 오류라 3초 뒤 다시 요청
+02:51:01 → 스테이션 SCAN 디스펜서 2 (바코드 검수 + 배출, 최대 60초) [재요청 1]
+02:51:06   ← disp-2 ⚠ 오류 E-DSP-NO_BARCODE 바코드를 읽지 못함 
+02:51:06 ✗ 중단: 디스펜서 2: E-DSP-NO_BARCODE — 배출 금지 · 매거진에 상품이 있는지, 바코드 면 방향 확인 후 재요청
+02:51:06 정리: retained 주문 상태 삭제 + 픽업대 CLEAR
+02:51:06   ← pi-pickup CLEARED cmd_id=None {'pickup_no': 1, 'stage': 'IDLE', 'sub_no': 0, 'sub': '0'}

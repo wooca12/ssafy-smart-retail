@@ -1,0 +1,4 @@
+{"t": 1797658111043, "topic": "retail/agv-1/status", "retain": false, "qos": 1, "payload": "{\"ts\": 1797658111029, \"device_id\": \"agv-1\", \"seq\": 8, \"state\": \"online\", \"work_state\": \"IDLE\", \"cmd_id\": null, \"zone\": 5}"}
+{"t": 1797658113078, "topic": "demo/step", "retain": false, "qos": 0, "payload": "{\"label\": \"aborted\", \"reason\": \"꺼져 있는 장치가 있음 (그래도 진행하려면 --no-check)\"}"}
+{"t": 1797658113078, "topic": "retail/order/ORD-9001/status", "retain": false, "qos": 1, "payload": ""}
+{"t": 1797658113079, "topic": "retail/pi-pickup/cmd", "retain": false, "qos": 1, "payload": "CLEAR"}

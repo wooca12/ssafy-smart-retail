@@ -1,0 +1,219 @@
+{
+  "format": 1,
+  "order_id": "ORD-9001",
+  "nickname": "우비",
+  "pickup_no": 1,
+  "broker": "192.168.0.31",
+  "started_ms": 1797654497172,
+  "ended_ms": 1797654683181,
+  "ok": false,
+  "exit_code": 1,
+  "abort_reason": "AGV GOTO 1 (디스펜서 1): 120초 안에 응답 없음",
+  "options": {
+    "broker": "192.168.0.31",
+    "port": 1883,
+    "user": null,
+    "password": null,
+    "order": "ORD-9001",
+    "nickname": "우비",
+    "token": null,
+    "pickup_no": 1,
+    "items": "1,2",
+    "auto_qr": false,
+    "clear_after": false,
+    "clear_only": null,
+    "check_only": false,
+    "no_check": false,
+    "skip_agv": false,
+    "agv_drive_only": false,
+    "skip_home": false,
+    "disp_retry": 1,
+    "t_goto": 120,
+    "t_arm": 60,
+    "t_disp": 60,
+    "t_pickup": 600,
+    "record_dir": "/home/pi/agv_retail/demo_order/demo_runs",
+    "no_record": false,
+    "attach_log": [],
+    "verbose": false
+  },
+  "devices": {
+    "agv-1": "192.168.0.32",
+    "pi-station": "192.168.0.31 (브로커)",
+    "pi-pickup": "192.168.0.29",
+    "esp32-st": null,
+    "disp-1": null,
+    "disp-2": null,
+    "disp-3": null
+  },
+  "status_at_start": {
+    "esp32-st": {
+      "device_id": "esp32-st",
+      "state": "online",
+      "ip": "192.168.0.34"
+    },
+    "pi-station": {
+      "ts": 1797653982832,
+      "device_id": "pi-station",
+      "seq": 1,
+      "state": "online",
+      "disp": [
+        1,
+        2,
+        3
+      ],
+      "camera": true
+    },
+    "disp-1": {
+      "ts": 1797653982833,
+      "device_id": "disp-1",
+      "seq": 1,
+      "state": "online",
+      "sku": "A"
+    },
+    "disp-2": {
+      "ts": 1797653982833,
+      "device_id": "disp-2",
+      "seq": 1,
+      "state": "online",
+      "sku": "B"
+    },
+    "disp-3": {
+      "ts": 1797653982833,
+      "device_id": "disp-3",
+      "seq": 1,
+      "state": "online",
+      "sku": "C"
+    },
+    "pi-pickup": {
+      "ts": 1797653989844,
+      "device_id": "pi-pickup",
+      "seq": 1,
+      "state": "online",
+      "order_id": "-",
+      "pickup_no": 1,
+      "stage": "IDLE",
+      "sub_no": 0,
+      "sub": "0",
+      "qr_verified": false,
+      "timeout_s": 600,
+      "remain_s": null,
+      "cams": {
+        "basket": false,
+        "qr": false
+      },
+      "oled": "spi"
+    },
+    "agv-1": {
+      "ts": 1797654497601,
+      "device_id": "agv-1",
+      "seq": 14,
+      "state": "online",
+      "work_state": "IDLE",
+      "cmd_id": null,
+      "zone": 5
+    }
+  },
+  "status_at_end": {
+    "esp32-st": {
+      "device_id": "esp32-st",
+      "state": "online",
+      "ip": "192.168.0.34"
+    },
+    "pi-station": {
+      "ts": 1797653982832,
+      "device_id": "pi-station",
+      "seq": 1,
+      "state": "online",
+      "disp": [
+        1,
+        2,
+        3
+      ],
+      "camera": true
+    },
+    "disp-1": {
+      "ts": 1797653982833,
+      "device_id": "disp-1",
+      "seq": 1,
+      "state": "online",
+      "sku": "A"
+    },
+    "disp-2": {
+      "ts": 1797653982833,
+      "device_id": "disp-2",
+      "seq": 1,
+      "state": "online",
+      "sku": "B"
+    },
+    "disp-3": {
+      "ts": 1797653982833,
+      "device_id": "disp-3",
+      "seq": 1,
+      "state": "online",
+      "sku": "C"
+    },
+    "pi-pickup": {
+      "ts": 1797653989844,
+      "device_id": "pi-pickup",
+      "seq": 1,
+      "state": "online",
+      "order_id": "-",
+      "pickup_no": 1,
+      "stage": "IDLE",
+      "sub_no": 0,
+      "sub": "0",
+      "qr_verified": false,
+      "timeout_s": 600,
+      "remain_s": null,
+      "cams": {
+        "basket": false,
+        "qr": false
+      },
+      "oled": "spi"
+    },
+    "agv-1": {
+      "device_id": "agv-1",
+      "state": "offline"
+    }
+  },
+  "steps": [
+    {
+      "t": 1797654500173,
+      "label": "order_accepted",
+      "step_no": 0,
+      "order_id": "ORD-9001",
+      "nickname": "우비",
+      "items": [
+        1,
+        2
+      ]
+    },
+    {
+      "t": 1797654500173,
+      "label": "pick_basket",
+      "step_no": 1
+    },
+    {
+      "t": 1797654562244,
+      "label": "dispenser",
+      "step_no": 2,
+      "disp": 1,
+      "count": 1
+    },
+    {
+      "t": 1797654682245,
+      "label": "aborted",
+      "reason": "AGV GOTO 1 (디스펜서 1): 120초 안에 응답 없음"
+    }
+  ],
+  "attached_logs": [],
+  "items": [
+    1,
+    2
+  ],
+  "plan": [
+    1,
+    2
+  ]
+}

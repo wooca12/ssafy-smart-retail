@@ -1,0 +1,7 @@
+{"t": 1797644077253, "topic": "retail/agv-1/status", "retain": false, "qos": 1, "payload": "{\"ts\": 1797644077245, \"device_id\": \"agv-1\", \"seq\": 238, \"state\": \"online\", \"work_state\": \"IDLE\", \"cmd_id\": null, \"zone\": 5}"}
+{"t": 1797644078640, "topic": "demo/step", "retain": false, "qos": 0, "payload": "{\"label\": \"order_accepted\", \"step_no\": 0, \"order_id\": \"ORD-9001\", \"nickname\": \"우비\", \"items\": [1, 2]}"}
+{"t": 1797644078640, "topic": "demo/step", "retain": false, "qos": 0, "payload": "{\"label\": \"pick_basket\", \"step_no\": 1}"}
+{"t": 1797644078640, "topic": "retail/order/ORD-9001/status", "retain": false, "qos": 1, "payload": "{\"state\": \"PREPARING\", \"step_no\": 0}"}
+{"t": 1797644078641, "topic": "retail/agv-1/cmd", "retain": false, "qos": 1, "payload": "{\"ts\": 1797644078640, \"device_id\": \"server\", \"seq\": 1, \"cmd_id\": 1797644075, \"cmd\": \"GOTO\", \"order_id\": \"ORD-9001\", \"step_no\": 1, \"target\": 0}"}
+{"t": 1797644078808, "topic": "retail/agv-1/event", "retain": false, "qos": 1, "payload": "{\"ts\": 1797644078763, \"device_id\": \"agv-1\", \"seq\": 239, \"cmd_id\": 1797644075, \"type\": \"CMD_REJECTED\", \"order_id\": \"ORD-9001\", \"step_no\": 1}"}
+{"t": 1797644078808, "topic": "demo/step", "retain": false, "qos": 0, "payload": "{\"label\": \"aborted\", \"reason\": \"AGV GOTO 0 (바구니 보관소) → CMD_REJECTED — AGV 가 거절함. 흔한 원인: ① AGV 가 실주행 단독 모드(--drive-only)라 TEST 주문 GOTO 만 받음 → --agv-drive-only 로 다시 실행 ② AGV 가 IDLE 이 아님(직전 status 확인) ③ 같은 영역으로 GOTO ④ 팔 명령 조건(영역·바구니)\"}"}

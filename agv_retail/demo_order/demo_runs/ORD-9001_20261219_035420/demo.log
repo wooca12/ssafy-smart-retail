@@ -1,0 +1,24 @@
+03:54:20 기록 폴더: /home/pi/agv_retail/demo_order/demo_runs/ORD-9001_20261219_035420
+03:54:20 장치 확인
+03:54:23   ✓ 디스펜서 스테이션(pi-station) online
+03:54:23   ✓ 픽업대(pi-pickup) online
+03:54:23   ✓ AGV(agv-1) online work_state=IDLE zone=5
+03:54:23 주문 ORD-9001 · 닉네임 우비 · 상품 디스펜서 [1, 2, 3] · 방문 순서 [1, 2, 3]
+03:54:23 [0] 주문 접수 → PREPARING 발행
+03:54:23 [1] AGV 바구니 집기
+03:54:23 → AGV GOTO 0 (바구니 보관소)  (step 1, cmd_id 1797652460, 최대 120초 대기)
+03:54:23   ← agv-1 CMD_START cmd_id=1797652460 {'zone': 5}
+03:54:24   ← agv-1 주행 중 (L=0.067 R=0.233)
+03:54:29   ← agv-1 주행 중 (L=0.113 R=0.187)
+03:54:34   ← agv-1 주행 중 (L=0.096 R=0.204)
+03:54:39   ← agv-1 주행 중 (L=0.098 R=0.202)
+03:54:44   ← agv-1 주행 중 (L=0.125 R=0.175)
+03:54:48   ← agv-1 CMD_DONE cmd_id=1797652460 {'zone': 0}
+03:54:48 ✓ AGV GOTO 0 (바구니 보관소) 완료
+03:54:48 [AGV 팔 명령 건너뜀 — drive-only] PICK_BASKET
+03:54:48 [2~3] 디스펜서 1
+03:54:48 → AGV GOTO 1 (디스펜서 1)  (step 2, cmd_id 1797652461, 최대 120초 대기)
+03:54:48   ← agv-1 CMD_REJECTED cmd_id=1797652461 
+03:54:48 ✗ 중단: AGV GOTO 1 (디스펜서 1) → CMD_REJECTED — AGV 가 거절함. 흔한 원인: ① AGV 가 실주행 단독 모드(--drive-only)라 TEST 주문 GOTO 만 받음 → --agv-drive-only 로 다시 실행 ② AGV 가 IDLE 이 아님(직전 status 확인) ③ 같은 영역으로 GOTO ④ 팔 명령 조건(영역·바구니)
+03:54:48 정리: retained 주문 상태 삭제 + 픽업대 CLEAR
+03:54:48   ← pi-pickup CLEARED cmd_id=None {'pickup_no': 1, 'stage': 'IDLE', 'sub_no': 0, 'sub': '0'}

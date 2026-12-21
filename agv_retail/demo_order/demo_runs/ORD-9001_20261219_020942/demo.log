@@ -1,0 +1,22 @@
+02:09:42 기록 폴더: /home/pi/agv_retail/demo_order/demo_runs/ORD-9001_20261219_020942
+02:09:42 장치 확인
+02:09:45   ✓ 디스펜서 스테이션(pi-station) online
+02:09:45   ✓ 픽업대(pi-pickup) online
+02:09:45   ✓ AGV(agv-1) online work_state=IDLE zone=5
+02:09:45 주문 ORD-9001 · 닉네임 우비 · 상품 디스펜서 [1, 2] · 방문 순서 [1, 2]
+02:09:45 [0] 주문 접수 → PREPARING 발행
+02:09:45 [1] AGV 바구니 집기
+02:09:45 → AGV GOTO 0 (바구니 보관소)  (step 1, cmd_id 1797646182, 최대 120초 대기)
+02:09:45   ← agv-1 CMD_START cmd_id=1797646182 {'zone': 5}
+02:09:47   ← agv-1 주행 중 (L=0.079 R=0.221)
+02:09:52   ← agv-1 주행 중 (L=0.115 R=0.185)
+02:09:57   ← agv-1 주행 중 (L=0.094 R=0.206)
+02:10:02   ← agv-1 주행 중 (L=0.11 R=0.19)
+02:10:07   ← agv-1 주행 중 (L=0.135 R=0.165)
+02:10:11   ← agv-1 CMD_DONE cmd_id=1797646182 {'zone': 0}
+02:10:11 ✓ AGV GOTO 0 (바구니 보관소) 완료
+02:10:11 → AGV PICK_BASKET  (step 1, cmd_id 1797646183, 최대 60초 대기)
+02:10:11   ← agv-1 CMD_START cmd_id=1797646183 
+02:10:43   ← agv-1 ⚠ 오류 E-AGV-DRIVE_REFERENCE camera/yaw mismatch: actual [503, 305] expected [501, 318] 
+02:10:43   ← agv-1 CMD_FAILED cmd_id=1797646183 
+02:10:43 ✗ 중단: AGV PICK_BASKET → CMD_FAILED

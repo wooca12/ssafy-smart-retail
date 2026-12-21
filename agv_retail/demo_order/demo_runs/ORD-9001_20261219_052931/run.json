@@ -1,0 +1,250 @@
+{
+  "format": 1,
+  "order_id": "ORD-9001",
+  "nickname": "우비",
+  "pickup_no": 1,
+  "broker": "192.168.0.31",
+  "started_ms": 1797658171074,
+  "ended_ms": 1797658457327,
+  "ok": true,
+  "exit_code": 0,
+  "abort_reason": null,
+  "options": {
+    "broker": "192.168.0.31",
+    "port": 1883,
+    "user": null,
+    "password": null,
+    "order": "ORD-9001",
+    "nickname": "우비",
+    "token": "demo",
+    "pickup_no": 1,
+    "items": "2,3",
+    "auto_qr": false,
+    "clear_after": true,
+    "clear_only": null,
+    "check_only": false,
+    "no_check": false,
+    "skip_agv": false,
+    "agv_drive_only": false,
+    "skip_home": false,
+    "disp_retry": 1,
+    "t_goto": 120,
+    "t_arm": 60,
+    "t_disp": 60,
+    "t_pickup": 600,
+    "record_dir": "/home/pi/agv_retail/demo_order/demo_runs",
+    "no_record": false,
+    "attach_log": [],
+    "verbose": false
+  },
+  "devices": {
+    "agv-1": "192.168.0.32",
+    "pi-station": "192.168.0.31 (브로커)",
+    "pi-pickup": "192.168.0.29",
+    "esp32-st": null,
+    "disp-1": null,
+    "disp-2": null,
+    "disp-3": null
+  },
+  "status_at_start": {
+    "esp32-st": {
+      "device_id": "esp32-st",
+      "state": "online",
+      "ip": "192.168.0.34"
+    },
+    "pi-station": {
+      "ts": 1797658130294,
+      "device_id": "pi-station",
+      "seq": 1,
+      "state": "online",
+      "disp": [
+        1,
+        2,
+        3
+      ],
+      "camera": true
+    },
+    "disp-1": {
+      "ts": 1797658130294,
+      "device_id": "disp-1",
+      "seq": 1,
+      "state": "online",
+      "sku": "A"
+    },
+    "disp-2": {
+      "ts": 1797658130294,
+      "device_id": "disp-2",
+      "seq": 1,
+      "state": "online",
+      "sku": "B"
+    },
+    "disp-3": {
+      "ts": 1797658130294,
+      "device_id": "disp-3",
+      "seq": 1,
+      "state": "online",
+      "sku": "C"
+    },
+    "pi-pickup": {
+      "ts": 1797658150915,
+      "device_id": "pi-pickup",
+      "seq": 1,
+      "state": "online",
+      "order_id": "-",
+      "pickup_no": 1,
+      "stage": "IDLE",
+      "sub_no": 0,
+      "sub": "0",
+      "qr_verified": false,
+      "timeout_s": 600,
+      "remain_s": null,
+      "cams": {
+        "basket": false,
+        "qr": false
+      },
+      "oled": "spi"
+    },
+    "agv-1": {
+      "ts": 1797658171085,
+      "device_id": "agv-1",
+      "seq": 20,
+      "state": "online",
+      "work_state": "IDLE",
+      "cmd_id": null,
+      "zone": 5
+    }
+  },
+  "status_at_end": {
+    "esp32-st": {
+      "device_id": "esp32-st",
+      "state": "online",
+      "ip": "192.168.0.34"
+    },
+    "pi-station": {
+      "ts": 1797658130294,
+      "device_id": "pi-station",
+      "seq": 1,
+      "state": "online",
+      "disp": [
+        1,
+        2,
+        3
+      ],
+      "camera": true
+    },
+    "disp-1": {
+      "ts": 1797658130294,
+      "device_id": "disp-1",
+      "seq": 1,
+      "state": "online",
+      "sku": "A"
+    },
+    "disp-2": {
+      "ts": 1797658130294,
+      "device_id": "disp-2",
+      "seq": 1,
+      "state": "online",
+      "sku": "B"
+    },
+    "disp-3": {
+      "ts": 1797658130294,
+      "device_id": "disp-3",
+      "seq": 1,
+      "state": "online",
+      "sku": "C"
+    },
+    "pi-pickup": {
+      "ts": 1797658456056,
+      "device_id": "pi-pickup",
+      "seq": 10,
+      "state": "online",
+      "order_id": "-",
+      "pickup_no": 1,
+      "stage": "IDLE",
+      "sub_no": 0,
+      "sub": "0",
+      "qr_verified": false,
+      "timeout_s": 600,
+      "remain_s": null,
+      "cams": {
+        "basket": true,
+        "qr": true
+      },
+      "oled": "spi"
+    },
+    "agv-1": {
+      "ts": 1797658456313,
+      "device_id": "agv-1",
+      "seq": 797,
+      "state": "online",
+      "work_state": "IDLE",
+      "cmd_id": null,
+      "zone": 5
+    }
+  },
+  "steps": [
+    {
+      "t": 1797658174074,
+      "label": "order_accepted",
+      "step_no": 0,
+      "order_id": "ORD-9001",
+      "nickname": "우비",
+      "items": [
+        2,
+        3
+      ]
+    },
+    {
+      "t": 1797658174074,
+      "label": "pick_basket",
+      "step_no": 1
+    },
+    {
+      "t": 1797658221039,
+      "label": "dispenser",
+      "step_no": 2,
+      "disp": 2,
+      "count": 1
+    },
+    {
+      "t": 1797658305805,
+      "label": "dispenser",
+      "step_no": 2,
+      "disp": 3,
+      "count": 1
+    },
+    {
+      "t": 1797658349068,
+      "label": "place_basket",
+      "step_no": 4
+    },
+    {
+      "t": 1797658384700,
+      "label": "ready",
+      "step_no": 5,
+      "token": "demo"
+    },
+    {
+      "t": 1797658435702,
+      "label": "picked_up",
+      "step_no": 5
+    },
+    {
+      "t": 1797658456009,
+      "label": "done",
+      "step_no": 5
+    }
+  ],
+  "attached_logs": [],
+  "items": [
+    2,
+    3
+  ],
+  "plan": [
+    2,
+    3
+  ],
+  "token": "demo",
+  "qr_text": "RETAIL|ORD-9001|demo",
+  "total_s": 281.9
+}

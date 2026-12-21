@@ -1,0 +1,5 @@
+{"t": 1797653460868, "topic": "demo/step", "retain": false, "qos": 0, "payload": "{\"label\": \"aborted\", \"reason\": \"꺼져 있는 장치가 있음 (그래도 진행하려면 --no-check)\"}"}
+{"t": 1797653460869, "topic": "retail/order/ORD-9001/status", "retain": false, "qos": 1, "payload": ""}
+{"t": 1797653460869, "topic": "retail/pi-pickup/cmd", "retain": false, "qos": 1, "payload": "CLEAR"}
+{"t": 1797653460924, "topic": "retail/pi-pickup/event", "retain": false, "qos": 1, "payload": "{\"ts\": 1797653460879, \"device_id\": \"pi-pickup\", \"seq\": 4, \"order_id\": \"-\", \"pickup_no\": 1, \"stage\": \"IDLE\", \"sub_no\": 0, \"sub\": \"0\", \"type\": \"CLEARED\"}"}
+{"t": 1797653460924, "topic": "retail/pi-pickup/status", "retain": false, "qos": 1, "payload": "{\"ts\": 1797653460882, \"device_id\": \"pi-pickup\", \"seq\": 5, \"state\": \"online\", \"order_id\": \"-\", \"pickup_no\": 1, \"stage\": \"IDLE\", \"sub_no\": 0, \"sub\": \"0\", \"qr_verified\": false, \"timeout_s\": 600, \"remain_s\": null, \"cams\": {\"basket\": true, \"qr\": true}, \"oled\": \"spi\"}"}

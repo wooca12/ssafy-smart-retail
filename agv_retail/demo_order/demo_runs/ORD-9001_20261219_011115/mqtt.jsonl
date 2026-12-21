@@ -1,0 +1,6 @@
+{"t": 1797642678734, "topic": "demo/step", "retain": false, "qos": 0, "payload": "{\"label\": \"order_accepted\", \"step_no\": 0, \"order_id\": \"ORD-9001\", \"nickname\": \"우비\", \"items\": [1, 2]}"}
+{"t": 1797642678735, "topic": "demo/step", "retain": false, "qos": 0, "payload": "{\"label\": \"pick_basket\", \"step_no\": 1}"}
+{"t": 1797642678735, "topic": "retail/order/ORD-9001/status", "retain": false, "qos": 1, "payload": "{\"state\": \"PREPARING\", \"step_no\": 0}"}
+{"t": 1797642678735, "topic": "retail/agv-1/cmd", "retain": false, "qos": 1, "payload": "{\"ts\": 1797642678735, \"device_id\": \"server\", \"seq\": 1, \"cmd_id\": 1797642675, \"cmd\": \"GOTO\", \"order_id\": \"ORD-9001\", \"step_no\": 1, \"target\": 0}"}
+{"t": 1797642678786, "topic": "retail/agv-1/event", "retain": false, "qos": 1, "payload": "{\"ts\": 1797642678741, \"device_id\": \"agv-1\", \"seq\": 46, \"cmd_id\": 1797642675, \"type\": \"CMD_REJECTED\", \"order_id\": \"ORD-9001\", \"step_no\": 1}"}
+{"t": 1797642678786, "topic": "demo/step", "retain": false, "qos": 0, "payload": "{\"label\": \"aborted\", \"reason\": \"AGV GOTO 0 (바구니 보관소) → CMD_REJECTED\"}"}

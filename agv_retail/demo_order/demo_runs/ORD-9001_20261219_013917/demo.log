@@ -1,0 +1,21 @@
+01:39:17 기록 폴더: /home/pi/agv_retail/demo_order/demo_runs/ORD-9001_20261219_013917
+01:39:17 장치 확인
+01:39:20   ✓ 디스펜서 스테이션(pi-station) online
+01:39:20   ✓ 픽업대(pi-pickup) online
+01:39:20   ✓ AGV(agv-1) online work_state=IDLE zone=5
+01:39:20 주문 ORD-9001 · 닉네임 우비 · 상품 디스펜서 [1, 2] · 방문 순서 [1, 2]
+01:39:20 [0] 주문 접수 → PREPARING 발행
+01:39:20 [1] AGV 바구니 집기
+01:39:20 → AGV GOTO 0 (바구니 보관소)  (step 1, cmd_id 1797644357, 최대 120초 대기)
+01:39:20   ← agv-1 CMD_START cmd_id=1797644357 {'zone': 5}
+01:39:22   ← agv-1 주행 중 (L=0.043 R=0.257)
+01:39:27   ← agv-1 주행 중 (L=0.11 R=0.19)
+01:39:32   ← agv-1 주행 중 (L=0.102 R=0.198)
+01:39:37   ← agv-1 주행 중 (L=0.119 R=0.181)
+01:39:42   ← agv-1 주행 중 (L=0.133 R=0.167)
+01:39:45   ← agv-1 CMD_DONE cmd_id=1797644357 {'zone': 0}
+01:39:45 ✓ AGV GOTO 0 (바구니 보관소) 완료
+01:39:45 → AGV PICK_BASKET  (step 1, cmd_id 1797644358, 최대 60초 대기)
+01:39:45   ← agv-1 CMD_START cmd_id=1797644358 
+01:39:45   ← agv-1 CMD_FAILED cmd_id=1797644358 
+01:39:45 ✗ 중단: AGV PICK_BASKET → CMD_FAILED

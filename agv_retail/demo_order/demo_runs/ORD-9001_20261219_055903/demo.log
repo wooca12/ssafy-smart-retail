@@ -1,0 +1,103 @@
+05:59:03 기록 폴더: /home/pi/agv_retail/demo_order/demo_runs/ORD-9001_20261219_055903
+05:59:03 장치 확인
+05:59:06   ✓ 디스펜서 스테이션(pi-station) online
+05:59:06   ✓ 픽업대(pi-pickup) online
+05:59:06   ✓ AGV(agv-1) online work_state=IDLE zone=5
+05:59:06 주문 ORD-9001 · 닉네임 우비 · 상품 디스펜서 [2, 3] · 방문 순서 [2, 3]
+05:59:06 [0] 주문 접수 → PREPARING 발행
+05:59:06 [1] AGV 바구니 집기
+05:59:06 → AGV GOTO 0 (바구니 보관소)  (step 1, cmd_id 1797659943, 최대 120초 대기)
+05:59:06   ← agv-1 CMD_START cmd_id=1797659943 {'zone': 5}
+05:59:08   ← agv-1 주행 중 (L=0.103 R=0.197)
+05:59:13   ← agv-1 주행 중 (L=0.056 R=0.244)
+05:59:18   ← agv-1 주행 중 (L=0.067 R=0.233)
+05:59:23   ← agv-1 주행 중 (L=0.079 R=0.221)
+05:59:28   ← agv-1 주행 중 (L=0.115 R=0.185)
+05:59:30   ← agv-1 CMD_DONE cmd_id=1797659943 {'zone': 0}
+05:59:30 ✓ AGV GOTO 0 (바구니 보관소) 완료
+05:59:30 → AGV PICK_BASKET  (step 1, cmd_id 1797659944, 최대 60초 대기)
+05:59:30   ← agv-1 CMD_START cmd_id=1797659944 
+05:59:53   ← agv-1 CMD_DONE cmd_id=1797659944 {'servo_err': [-0.8, -2.8, 0.0, 2.8, 1.3]}
+05:59:53 ✓ AGV PICK_BASKET 완료
+05:59:53 [2~3] 디스펜서 2
+05:59:53 → AGV GOTO 2 (디스펜서 2)  (step 2, cmd_id 1797659945, 최대 120초 대기)
+05:59:53   ← agv-1 CMD_START cmd_id=1797659945 {'zone': 0}
+05:59:54   ← agv-1 주행 중 (L=0.133 R=0.167)
+05:59:59   ← agv-1 주행 중 (L=0.136 R=0.164)
+06:00:04   ← agv-1 주행 중 (L=0.104 R=0.196)
+06:00:09   ← agv-1 주행 중 (L=0.061 R=0.239)
+06:00:14   ← agv-1 주행 중 (L=0.143 R=0.157)
+06:00:19   ← agv-1 주행 중 (L=0.168 R=0.132)
+06:00:24   ← agv-1 주행 중 (L=0.187 R=0.113)
+06:00:29   ← agv-1 주행 중 (L=0.175 R=0.125)
+06:00:34   ← agv-1 주행 중 (L=0.084 R=0.216)
+06:00:39   ← agv-1 주행 중 (L=0.095 R=0.205)
+06:00:44   ← agv-1 주행 중 (L=0.121 R=0.179)
+06:00:44   ← agv-1 CMD_DONE cmd_id=1797659945 {'zone': 2}
+06:00:44 ✓ AGV GOTO 2 (디스펜서 2) 완료
+06:00:44 → AGV PREPARE_RECEIVE  (step 2, cmd_id 1797659946, 최대 60초 대기)
+06:00:44   ← agv-1 CMD_START cmd_id=1797659946 
+06:00:52   ← agv-1 CMD_DONE cmd_id=1797659946 {'servo_err': [-1.1, -1.5, 2.3, 2.8, -1.1]}
+06:00:52 ✓ AGV PREPARE_RECEIVE 완료
+06:00:52 → 스테이션 SCAN 디스펜서 2 (바코드 검수 + 배출, 최대 60초)
+06:00:54   ← disp-2 SCAN_OK cmd_id=1797659947 {'sku': 'B'}
+06:01:00   ← disp-2 DROP_OK cmd_id=1797659947 {'sku': 'B', 'esp_cmd': '1EC080', 'motor_s': 5.4}
+06:01:00 ✓ 디스펜서 2 배출 완료 (상품 B, 모터 5.4초)
+06:01:00 → AGV FINISH_RECEIVE  (step 3, cmd_id 1797659948, 최대 60초 대기)
+06:01:00   ← agv-1 CMD_START cmd_id=1797659948 
+06:01:09   ← agv-1 CMD_DONE cmd_id=1797659948 {'servo_err': [1.1, -3.0, 0.0, 2.8, 0.8]}
+06:01:09 ✓ AGV FINISH_RECEIVE 완료
+06:01:09 [2~3] 디스펜서 3
+06:01:09 → AGV GOTO 3 (디스펜서 3)  (step 2, cmd_id 1797659949, 최대 120초 대기)
+06:01:09   ← agv-1 CMD_START cmd_id=1797659949 {'zone': 2}
+06:01:10   ← agv-1 주행 중 (L=0.12 R=0.18)
+06:01:15   ← agv-1 주행 중 (L=0.145 R=0.155)
+06:01:20   ← agv-1 주행 중 (L=0.168 R=0.132)
+06:01:25   ← agv-1 CMD_DONE cmd_id=1797659949 {'zone': 3}
+06:01:25 ✓ AGV GOTO 3 (디스펜서 3) 완료
+06:01:25 → AGV PREPARE_RECEIVE  (step 2, cmd_id 1797659950, 최대 60초 대기)
+06:01:25   ← agv-1 CMD_START cmd_id=1797659950 
+06:01:34   ← agv-1 CMD_DONE cmd_id=1797659950 {'servo_err': [-0.8, -1.9, 2.3, 2.8, -0.8]}
+06:01:34 ✓ AGV PREPARE_RECEIVE 완료
+06:01:34 → 스테이션 SCAN 디스펜서 3 (바코드 검수 + 배출, 최대 60초)
+06:01:36   ← disp-3 SCAN_OK cmd_id=1797659951 {'sku': 'C'}
+06:01:41   ← disp-3 DROP_OK cmd_id=1797659951 {'sku': 'C', 'esp_cmd': 'E09394', 'motor_s': 5.4}
+06:01:41 ✓ 디스펜서 3 배출 완료 (상품 C, 모터 5.4초)
+06:01:41 → AGV FINISH_RECEIVE  (step 3, cmd_id 1797659952, 최대 60초 대기)
+06:01:42   ← agv-1 CMD_START cmd_id=1797659952 
+06:01:51   ← agv-1 CMD_DONE cmd_id=1797659952 {'servo_err': [1.3, -3.2, 0.4, 2.8, 0.8]}
+06:01:51 ✓ AGV FINISH_RECEIVE 완료
+06:01:51 [4] 픽업대에 바구니 내려놓기
+06:01:51 → AGV GOTO 4 (고객 픽업대)  (step 4, cmd_id 1797659953, 최대 120초 대기)
+06:01:51   ← agv-1 CMD_START cmd_id=1797659953 {'zone': 3}
+06:01:52   ← agv-1 주행 중 (L=0.161 R=0.139)
+06:01:57   ← agv-1 주행 중 (L=0.126 R=0.174)
+06:02:02   ← agv-1 주행 중 (L=0.111 R=0.189)
+06:02:07   ← agv-1 주행 중 (L=0.141 R=0.159)
+06:02:07   ← agv-1 CMD_DONE cmd_id=1797659953 {'zone': 4}
+06:02:07 ✓ AGV GOTO 4 (고객 픽업대) 완료
+06:02:07 → AGV PLACE_BASKET  (step 4, cmd_id 1797659954, 최대 60초 대기)
+06:02:07   ← agv-1 CMD_START cmd_id=1797659954 
+06:02:24   ← agv-1 CMD_DONE cmd_id=1797659954 {'servo_err': [1.3, -1.5, 0.2, 0.8, 1.3]}
+06:02:24 ✓ AGV PLACE_BASKET 완료
+06:02:24 [5] READY 발행 (토큰 demo) — 주문 소요 198초
+06:02:24   수령용 QR 문구: RETAIL|ORD-9001|demo
+06:02:24   (QR 사진은 pip install qrcode 후 저장됨 — 지금은 문구만 출력)
+06:02:24   → 이 문구를 QR 로 만들어 픽업대 카메라에 보여 주고 LCD 에서 [수령 확인]을 누르세요
+06:02:24   ← pi-pickup ORDER_READY cmd_id=None {'pickup_no': 1, 'stage': 'IDLE', 'sub_no': 0, 'sub': '5-0', 'timeout_s': 600, 'nickname': '우비'}
+06:02:30   ← pi-pickup QR_VERIFIED cmd_id=None {'pickup_no': 1, 'stage': 'WAIT_RECEIPT', 'sub_no': 2, 'sub': '5-2', 'read': 'ORD-9001'}
+06:02:45   ← pi-pickup RECEIPT_CONFIRMED cmd_id=None {'pickup_no': 1, 'stage': 'CHECKING', 'sub_no': 3, 'sub': '5-3', 'by': 'button', 'check_timeout_s': 70}
+06:03:02   ← pi-pickup EMPTY_OK cmd_id=None {'qr_verified': True, 'detail': 'manual'}
+06:03:02 ✓ 픽업대: 바구니가 비었음 (EMPTY_OK)
+06:03:02 PICKED_UP 발행
+06:03:02 → AGV GOTO 5 (대기 장소(홈))  (step 5, cmd_id 1797659955, 최대 120초 대기)
+06:03:02   ← agv-1 CMD_START cmd_id=1797659955 {'zone': 4}
+06:03:03   ← agv-1 주행 중 (L=0.146 R=0.154)
+06:03:08   ← agv-1 주행 중 (L=0.128 R=0.172)
+06:03:13   ← agv-1 주행 중 (L=0.138 R=0.162)
+06:03:18   ← agv-1 주행 중 (L=0.127 R=0.173)
+06:03:20   ← agv-1 CMD_DONE cmd_id=1797659955 {'zone': 5}
+06:03:20 ✓ AGV GOTO 5 (대기 장소(홈)) 완료
+06:03:20 ★ 주문 ORD-9001 완료 — 총 254초
+06:03:20 정리: retained 주문 상태 삭제 + 픽업대 CLEAR
+06:03:20   ← pi-pickup CLEARED cmd_id=None {'pickup_no': 1, 'stage': 'IDLE', 'sub_no': 0, 'sub': '0'}

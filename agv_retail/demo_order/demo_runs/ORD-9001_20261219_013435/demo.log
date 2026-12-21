@@ -1,0 +1,11 @@
+01:34:35 기록 폴더: /home/pi/agv_retail/demo_order/demo_runs/ORD-9001_20261219_013435
+01:34:35 장치 확인
+01:34:38   ✓ 디스펜서 스테이션(pi-station) online
+01:34:38   ✓ 픽업대(pi-pickup) online
+01:34:38   ✓ AGV(agv-1) online work_state=IDLE zone=5
+01:34:38 주문 ORD-9001 · 닉네임 우비 · 상품 디스펜서 [1, 2] · 방문 순서 [1, 2]
+01:34:38 [0] 주문 접수 → PREPARING 발행
+01:34:38 [1] AGV 바구니 집기
+01:34:38 → AGV GOTO 0 (바구니 보관소)  (step 1, cmd_id 1797644075, 최대 120초 대기)
+01:34:38 ✗ 중단: AGV GOTO 0 (바구니 보관소) → CMD_REJECTED — AGV 가 거절함. 흔한 원인: ① AGV 가 실주행 단독 모드(--drive-only)라 TEST 주문 GOTO 만 받음 → --agv-drive-only 로 다시 실행 ② AGV 가 IDLE 이 아님(직전 status 확인) ③ 같은 영역으로 GOTO ④ 팔 명령 조건(영역·바구니)
+01:34:38   ← agv-1 CMD_REJECTED cmd_id=1797644075 

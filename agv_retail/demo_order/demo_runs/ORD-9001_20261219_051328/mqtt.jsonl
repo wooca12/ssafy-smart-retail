@@ -1,0 +1,3 @@
+{"t": 1797657211490, "topic": "demo/step", "retain": false, "qos": 0, "payload": "{\"label\": \"aborted\", \"reason\": \"꺼져 있는 장치가 있음 (그래도 진행하려면 --no-check)\"}"}
+{"t": 1797657211491, "topic": "retail/order/ORD-9001/status", "retain": false, "qos": 1, "payload": ""}
+{"t": 1797657211491, "topic": "retail/pi-pickup/cmd", "retain": false, "qos": 1, "payload": "CLEAR"}

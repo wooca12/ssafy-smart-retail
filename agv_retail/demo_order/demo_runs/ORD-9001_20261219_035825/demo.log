@@ -1,0 +1,7 @@
+03:58:25 기록 폴더: /home/pi/agv_retail/demo_order/demo_runs/ORD-9001_20261219_035825
+03:58:25 장치 확인
+03:58:28   ✗ 디스펜서 스테이션(pi-station) online 아님 — 프로그램이 켜져 있는지 확인
+03:58:28   ✗ 픽업대(pi-pickup) online 아님 — 프로그램이 켜져 있는지 확인
+03:58:28   ✗ AGV(agv-1) online 아님 — 프로그램이 켜져 있는지 확인
+03:58:28 ✗ 중단: 꺼져 있는 장치가 있음 (그래도 진행하려면 --no-check)
+03:58:28 정리: retained 주문 상태 삭제 + 픽업대 CLEAR
