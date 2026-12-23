@@ -313,8 +313,41 @@ class Executor(object):
 
     def _arm(self, c):
         steps = self.arm.steps_for(c.name, S["zone"])
-        for alias in steps:
-            self.guarded(lambda a=alias: self.arm.move_to(a, self.gate))
+        if c.name == "PICK_BASKET" and getattr(self.drive, "live", False):
+            # Only real driving uses the camera. The pure simulator retains
+            # exactly its existing command flow and does not import OpenCV.
+            from hw import handle_alignment as h
+            h.validate_sequence(steps)
+            corrected = None
+            for alias in steps:
+                if alias == h.B3:
+                    self.guarded(lambda: self.arm.move_to(alias, self.gate,
+                        tolerances={sid: h.POSE_TOL for sid in (1,2,3,5)}))
+                    corrected = self.guarded(lambda: h.align(self.arm,self.drive,self.gate))
+                elif alias in h.HOLD_YAW:
+                    if corrected is None:
+                        raise h.AlignmentIncomplete("B4 blocked: alignment missing")
+                    def run_corrected():
+                        self.gate()
+                        h.require_corrected_yaw(self.arm,corrected)
+                        if alias == h.B4:
+                            h.check_b3(self.arm)
+                        self.arm.move_to(alias,self.gate,yaw_override=corrected,
+                                         tolerances={1:h.HOLD_TOL})
+                        h.require_corrected_yaw(self.arm,corrected)
+                    self.guarded(run_corrected)
+                else:
+                    self.guarded(lambda a=alias: self.arm.move_to(a,self.gate))
+                    if alias == h.RETURN_FRONT:
+                        corrected = None
+        elif getattr(self.drive, "live", False) and (
+                (c.name in ("PREPARE_RECEIVE", "FINISH_RECEIVE") and S["zone"] in (1, 2, 3))
+                or (c.name == "PLACE_BASKET" and S["zone"] == 4)):
+            from hw import station_alignment
+            station_alignment.execute(self,c,steps,S["zone"])
+        else:
+            for alias in steps:
+                self.guarded(lambda a=alias: self.arm.move_to(a, self.gate))
         time.sleep(0.3)
         self.guarded(self.gate)
 

@@ -195,6 +195,8 @@ class JetankDrive(DriveBase):
                             time.sleep(.1)
             self.watcher = threading.Thread(target=self._watchdog, daemon=True)
             self.watcher.start()
+            from hw import live_view
+            self.live_view_server = live_view.start(self)
             print("JETANK READY", "stop", str(path), "camera", self.reference, flush=True)
         except BaseException:
             self.close()
@@ -296,6 +298,34 @@ class JetankDrive(DriveBase):
                 raise DriveFault("CAMERA_TIMEOUT", "fresh camera frame timeout")
             self.frame_event.wait(.03)
 
+    def check_arm_camera(self, fresh=True):
+        """Shared CSI reader; only use arm vision while the chassis is stopped."""
+        with self.lock:
+            self._check_fault_locked()
+            if self.active or self.last_output != (0., 0.):
+                raise DriveFault("DRIVE_STOP_FAIL", "arm vision requires stopped chassis")
+            failure = getattr(self.camera, "failure", None)
+            if failure:
+                raise DriveFault("CAMERA_TIMEOUT", "camera reader: " + failure)
+            if fresh and (self.latest is None or time.monotonic()-self.latest[1]>=1.0):
+                raise DriveFault("CAMERA_TIMEOUT", "arm camera frame stale")
+
+    def arm_frame(self, after, deadline, gate):
+        """Independent consumer of fresh raw BGR frames; never runs driving model."""
+        while time.monotonic() < deadline:
+            if gate():
+                after = time.monotonic()  # exclude pre-RESUME frames
+            self.check_arm_camera(fresh=False)
+            with self.lock:
+                item = self.latest
+                if item is not None and item[1] > after and time.monotonic()-item[1] < .8:
+                    return item[1], item[2]
+            self.frame_event.wait(.02)
+            # frame_event may remain set from the last GOTO; avoid busy spinning.
+            time.sleep(.01)
+        self.check_arm_camera()
+        return None  # fresh reader but sample window exhausted; no false camera fault
+
     def _analyze(self, frame):
         _, received, bgr = frame
         corners, ids, _ = self.detector(self.cv2.cvtColor(bgr, self.cv2.COLOR_BGR2GRAY))
@@ -332,6 +362,9 @@ class JetankDrive(DriveBase):
             if generation != self.generation:
                 raise DriveFault("DRIVE_ABORTED", "start cancelled")
             self.target = target
+            self.marker_recheck_count = 0
+            self.marker_recheck_until = None
+            self.marker_recheck_samples = []
             self.stop_gate = self.logic.StationStop()
             self.stop_gate.depart(markers, self.positions)
             # Ignore origin until it has left the frame, including when below its stop line.
@@ -351,20 +384,35 @@ class JetankDrive(DriveBase):
         seq, received, bgr = frame
         corners, ids, _ = self.detector(self.cv2.cvtColor(bgr, self.cv2.COLOR_BGR2GRAY))
         markers = self.logic.marker_positions(corners, ids, bgr.shape[0])
+        from hw import live_view
+        live_view.note("ArUco",{"target":self.target,"markers":markers})
         with self.lock:
             self._check_fault_locked()
             if generation != self.generation or not self.active:
                 raise DriveFault("DRIVE_ABORTED", "stale generation")
             if time.monotonic() - received >= 1.:
                 raise DriveFault("CAMERA_TIMEOUT", "marker processing delayed")
+            if self.marker_recheck_until is not None:
+                result = self._marker_recheck_locked(markers)
+                if result is not None:
+                    return result
+                # Reacquired below the line on the current fresh frame.
+                # Normal detector and inference can now run on that frame.
             arrived = self.stop_gate.detect(markers, {self.target: self.positions[self.target]})
             if arrived:
                 self._zero_locked()
-                self.active = False
-                self.generation += 1
                 sid, center, reason = arrived
                 if reason != "저장한 정지 위치 도달":
-                    raise DriveFault("DRIVE_MARKER_LOST", "target marker lost near stop line")
+                    if self.marker_recheck_count >= 2:
+                        raise DriveFault("DRIVE_MARKER_LOST", "target marker recheck attempts exhausted")
+                    self.marker_recheck_count += 1
+                    self.marker_recheck_until = time.monotonic() + 2.0
+                    self.marker_recheck_samples = []
+                    print("ArUco RECHECK START", sid, "attempt", self.marker_recheck_count,
+                          "last center", center, flush=True)
+                    return False, 0., 0.
+                self.active = False
+                self.generation += 1
                 print("ArUco STOP", sid, "center", center, "threshold", self.positions[sid], flush=True)
                 return True, 0., 0.
         x, y = self.predict(bgr)
@@ -380,6 +428,45 @@ class JetankDrive(DriveBase):
             self.last_output = (l, r)
             self.output_at = received
             return False, l, r
+
+    def _marker_recheck_locked(self, markers):
+        """No wheel movement during recovery; caller holds lock."""
+        self._zero_locked()
+        if self.cancelled():
+            raise DriveFault("DRIVE_ABORTED", "marker recheck cancelled")
+        now = time.monotonic()
+        if now >= self.marker_recheck_until:
+            raise DriveFault("DRIVE_MARKER_LOST", "target marker not recovered within 2s")
+        target = self.target
+        threshold = self.positions[target]
+        margin = self.logic.APPROACH_LOSS_MARGIN
+        center = markers.get(target)
+        # Do not accept a different marker, a far-away marker or an overshoot.
+        if center is None or not threshold-margin <= center <= threshold+margin:
+            self.marker_recheck_samples = []
+            return False, 0., 0.
+        samples = self.marker_recheck_samples
+        samples.append(center)
+        self.marker_recheck_samples = samples = samples[-3:]
+        if len(samples) < 3 or max(samples)-min(samples) > .015:
+            return False, 0., 0.
+        if min(samples) >= threshold:
+            self.marker_recheck_until = None
+            self.active = False
+            self.generation += 1
+            print("ArUco RECHECK DONE", target, "center", center,
+                  "threshold", threshold, flush=True)
+            return True, 0., 0.
+        if max(samples) < threshold:
+            # Same target still visible just before the stop line.
+            self.marker_recheck_until = None
+            self.marker_recheck_samples = []
+            self.stop_gate.near = (target, center)
+            self.stop_gate.missing = 0
+            self.stop_gate.hits[target] = 2
+            print("ArUco RECHECK RESUME", target, "center", center, flush=True)
+            return None
+        return False, 0., 0.
 
     def frame_age(self):
         with self.lock:
@@ -408,6 +495,9 @@ class JetankDrive(DriveBase):
                     errors.append((label, repr(e)))
                     print("CLEANUP FAILED", label, repr(e), flush=True)
             cleanup("wheels.stop", self.stop)
+            if getattr(self,"live_view_server",None) is not None:
+                from hw import live_view
+                cleanup("live_view.stop",lambda:live_view.stop(self.live_view_server))
             if self.watcher is not None:
                 cleanup("watchdog.join", lambda: self.watcher.join(2.0))
                 if self.watcher.is_alive():

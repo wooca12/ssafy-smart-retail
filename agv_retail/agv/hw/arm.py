@@ -66,9 +66,9 @@ class Arm(object):
             actual[sid] = tick
         return actual
 
-    def _pending(self, actual, goal):
+    def _pending(self, actual, goal, tolerances=None):
         tol = int(POSE_TOL_DEG * TICK_PER_DEG)
-        return [sid for sid in VERIFY_IDS if abs(actual[sid] - goal[sid]) > tol]
+        return [sid for sid in VERIFY_IDS if abs(actual[sid] - goal[sid]) > (tolerances or {}).get(sid, tol)]
 
     def hold(self, ids=range(1, 6)):
         """Read actual position, then hold. Never resend the unconfirmed goal."""
@@ -109,7 +109,7 @@ class Arm(object):
                 return
             time.sleep(DT)
 
-    def _verify(self, goal, gate, alias, attempt):
+    def _verify(self, goal, gate, alias, attempt, tolerances=None):
         started = time.monotonic()
         actual = self._read(range(1, 6))
         best = {sid: abs(actual[sid] - goal[sid]) for sid in VERIFY_IDS}
@@ -124,7 +124,7 @@ class Arm(object):
                 return self._read(range(1, 6)), False
             actual = self._read(range(1, 6))
             now = time.monotonic()
-            pending = self._pending(actual, goal)
+            pending = self._pending(actual, goal, tolerances)
             for sid in VERIFY_IDS:
                 err = abs(actual[sid] - goal[sid])
                 if err < best[sid] or sid not in pending:
@@ -137,8 +137,11 @@ class Arm(object):
                 return actual, False
             time.sleep(DT)
 
-    def move_to(self, alias, gate):
-        goal, speed = self.pose(alias)
+    def move_to(self, alias, gate, yaw_override=None, tolerances=None):
+        saved_goal, speed = self.pose(alias)
+        goal = dict(saved_goal)
+        if yaw_override is not None:
+            goal[1] = yaw_override
         if set(goal) != set(range(1, 6)) or any(type(v) is not int or not 0 <= v <= 1023 for v in goal.values()):
             raise ValueError("잘못된 자세 값: " + alias)
         if not (math.isfinite(speed) and speed > 0 and math.isfinite(self.speed_x) and self.speed_x > 0):
@@ -151,20 +154,20 @@ class Arm(object):
             for attempt in range(1, MAX_ATTEMPTS + 1):
                 gate()
                 # 4번 집게는 최초 1회만 기존 자세대로 명령.
-                commands = goal if attempt == 1 else {sid: goal[sid] for sid in self._pending(actual, goal)}
+                commands = goal if attempt == 1 else {sid: goal[sid] for sid in self._pending(actual, goal, tolerances)}
                 log("자세 시도", alias, "{}/{}".format(attempt, MAX_ATTEMPTS), commands)
                 if commands:
                     self._ramp(commands, speed, gate)
-                actual, ok = self._verify(goal, gate, alias, attempt)
+                actual, ok = self._verify(goal, gate, alias, attempt, tolerances)
                 if ok:
                     self.last_goal, self.last_alias = dict(goal), alias
                     log("집게 위치(참고, 파지 확인 아님)", "target", goal[4], "actual", actual[4])
                     return
-                pending = self._pending(actual, goal)
+                pending = self._pending(actual, goal, tolerances)
                 log("자세 미확정", alias, "actual", actual, "retry_axes", pending)
                 if pending:
                     self.hold(pending)
-            pending = self._pending(actual, goal)
+            pending = self._pending(actual, goal, tolerances)
             # If not settled (e.g. pause interrupted the second sample) fail closed even if in tolerance.
             raise PoseIncomplete(alias, goal, actual, pending or list(VERIFY_IDS))
         except Exception:

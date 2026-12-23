@@ -4,6 +4,7 @@ import random
 
 ADDR_GOAL_POSITION = 42        # SCS 서보 레지스터 (Waveshare scservo_sdk 기준 — 실장비에서 노트북 값과 대조)
 ADDR_PRESENT_POSITION = 56
+ADDR_GOAL_SPEED = 46         # SCSCL goal speed low byte (46..47)
 BAUD = 1000000
 TICK_CENTER, TICK_PER_DEG = 512, 850.0 / 180.0     # 위치값 = 512 + (850/180) × 각도
 
@@ -35,6 +36,15 @@ class SerialBus(object):
 
     def write_pos(self, sid, ticks):
         comm, err = self.pk.write2ByteTxRx(self.ph, sid, ADDR_GOAL_POSITION, int(ticks))
+        self._chk(sid, comm, err)
+
+    def read_speed(self, sid):
+        val, comm, err = self.pk.read2ByteTxRx(self.ph, sid, ADDR_GOAL_SPEED)
+        self._chk(sid, comm, err)
+        return int(val)
+
+    def write_speed(self, sid, speed):
+        comm, err = self.pk.write2ByteTxRx(self.ph, sid, ADDR_GOAL_SPEED, int(speed))
         self._chk(sid, comm, err)
 
     def read_pos(self, sid):
