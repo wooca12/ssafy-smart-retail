@@ -1,2 +1,0 @@
-name,model_mb,imgsz,threads,conf,min_area,roi,infer_ms_mean,infer_ms_p95,fps,mem_load_mb,mem_peak_mb,verdict_acc,false_alarm,miss,count_exact,count_mae
-det640,10.7,640,4,0.7,0.0,,199.6,333.3,5.0,44.0,165.0,0.9972,0.0,0.0043,1.0,0.0

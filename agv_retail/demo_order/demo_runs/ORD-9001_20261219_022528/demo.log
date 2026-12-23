@@ -1,6 +1,0 @@
-02:25:28 기록 폴더: /home/pi/agv_retail/demo_order/demo_runs/ORD-9001_20261219_022528
-02:25:28 장치 확인
-02:25:31   ✓ 디스펜서 스테이션(pi-station) online
-02:25:31   ✗ 픽업대(pi-pickup) online 아님 — 프로그램이 켜져 있는지 확인
-02:25:31   ✗ AGV(agv-1) online 아님 — 프로그램이 켜져 있는지 확인
-02:25:31 ✗ 중단: 꺼져 있는 장치가 있음 (그래도 진행하려면 --no-check)
